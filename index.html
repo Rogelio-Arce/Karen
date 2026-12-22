@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf8">
+
+<title>Tengo una pregunta</title>
+
+<style>
+
+/* =====================================================
+   1. PALETA GENERAL Y VARIABLES
+===================================================== */
+
+:root {
+  --pink: #f2cbd8;
+  --orange: #f6b477;
+  --yellow: #f4e7ad;
+  --sage: #c8d9a9;
+  --blue: #aec9e3;
+  --lilac: #d2b7d5;
+
+  --ink: #51434a;
+  --muted: #8b7a80;
+  --paper: #fffaf8;
+
+  --chosen-color: #c8d9a9;
+}
+
+
+/* =====================================================
+   2. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding: 22px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+
+  background:
+    radial-gradient(ellipse at 10% 15%, #f2cbd8 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 10%, #d2b7d5 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 85%, #aec9e3 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 90%, #c8d9a9 0%, transparent 42%),
+    linear-gradient(135deg, #fff4e9 0%, #fffaf0 35%, #fceef2 65%, #f5eff9 100%);
+
+  background-attachment: fixed;
+}
+
+
+/* =====================================================
+   3. TRANSICIÓN DEL FONDO
+===================================================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background: var(--chosen-color);
+  opacity: 0;
+
+  transition: opacity 1.5s ease;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.color-revealed::before {
+  opacity: 1;
+}
+
+
+/* =====================================================
+   4. TARJETA PRINCIPAL
+===================================================== */
+
+.card {
+  width: min(100%, 510px);
+  height: 700;
+
+  position: relative;
+  z-index: 1;
+
+  overflow: visible;
+  text-align: center;
+
+  padding: 36px 24px 55px;
+
+  background: #fff;
+  border: 1px solid #f0e6e5;
+  border-radius: 26px;
+
+  box-shadow: 0 18px 60px #70505b17;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+
+/* =====================================================
+   5. TEXTOS Y ELEMENTOS DE LA INVITACIÓN
+===================================================== */
+
+.topline {
+  flex-shrink: 0;
+
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+
+  color: #a58b93;
+  font-weight: 800;
+}
+
+.flower {
+  flex-shrink: 0;
+
+  font-size: 38px;
+  margin: 18px 0 8px;
+}
+
+h1 {
+  flex-shrink: 0;
+
+  font-family: Georgia, serif;
+  font-weight: 500;
+
+  font-size: clamp(31px, 8vw, 43px);
+  line-height: 1.1;
+
+  margin: 0 auto 14px;
+  max-width: 390px;
+}
+
+.subtitle {
+  flex-shrink: 0;
+
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+
+  color: #aa8290;
+  margin: 0 0 14px;
+}
+
+.copy {
+  flex-shrink: 0;
+
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: var(--muted);
+
+  max-width: 365px;
+  margin: 0 auto;
+}
+
+
+/* =====================================================
+   6. PALETA DE COLORES
+===================================================== */
+
+.palette {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 16px;
+
+  height: 85px;
+  min-height: 85px;
+  flex-shrink: 0;
+
+  margin: 8px auto 8px;
+  padding: 18px 0;
+}
+
+.swatch {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+
+  border-radius: 50%;
+  border: 3px solid white;
+
+  box-shadow: 0 0 0 1px #e9dfe0;
+
+  transition:
+    width .65s cubic-bezier(.2,.8,.2,1),
+    height .65s cubic-bezier(.2,.8,.2,1),
+    flex-basis .65s cubic-bezier(.2,.8,.2,1),
+    box-shadow .65s ease;
+}
+
+.swatch:nth-child(1) { background: var(--pink); }
+.swatch:nth-child(2) { background: var(--orange); }
+.swatch:nth-child(3) { background: var(--yellow); }
+.swatch:nth-child(4) { background: var(--sage); }
+.swatch:nth-child(5) { background: var(--blue); }
+.swatch:nth-child(6) { background: var(--lilac); }
+
+.swatch.selected {
+  width: 49px;
+  height: 49px;
+  flex-basis: 49px;
+
+  z-index: 2;
+
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px var(--chosen-color);
+}
+
+.palette-label {
+  flex-shrink: 0;
+
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+
+  color: #b09da3;
+}
+
+
+/* =====================================================
+   7. ZONA DE LOS BOTONES
+===================================================== */
+
+.play-area {
+  position: relative;
+
+  width: 100%;
+  height: 150px;
+  min-height: 150px;
+
+  margin: 15px auto 0;
+
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+
+  padding: 14px 24px;
+  min-width: 118px;
+
+  font-size: 15px;
+  font-weight: 750;
+
+  cursor: pointer;
+  touch-action: manipulation;
+
+  box-shadow: 0 7px 18px #39202a16;
+}
+
+
+/* Botón SÍ */
+
+#yes {
+  position: absolute;
+
+  top: 80px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 10;
+
+  min-width: 150px;
+  padding: 20px 18px;
+
+  font-size: 14px;
+
+  background: var(--sage);
+  color: #43513a;
+}
+
+
+/* Botón NO */
+
+#no {
+  position: absolute;
+
+  top: 5px;
+  left: 50%;
+
+  transform: translate(
+    calc(-50% + var(--move-x, 0px)),
+    var(--move-y, 0px)
+  );
+
+  z-index: 20;
+
+  min-width: 150px;
+  padding: 20px 18px;
+
+  font-size: 16px;
+
+  transition: transform .65s cubic-bezier(.42,0,.58,1);
+}
+
+
+/* =====================================================
+   8. MENSAJE DE ACEPTACIÓN
+===================================================== */
+
+/* La tarjeta ocupa el mismo espacio que los botones */
+
+.answer {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  visibility: hidden;
+  opacity: 0;
+
+  width: 100%;
+  height: 70%;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  background: #fff5f6;
+  color: #986579;
+
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.45;
+
+  transition: opacity .35s ease;
+
+  pointer-events: none;
+}
+
+.answer.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* Ocultar botones cuando se acepta */
+
+.play-area.accepted #yes,
+.play-area.accepted #no {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+
+/* =====================================================
+   9. MENSAJE INFERIOR
+===================================================== */
+
+.hint {
+  flex-shrink: 0;
+
+  font-size: 11px;
+  color: #b5a5aa;
+  margin-top: 10px;
+}
+
+
+/* =====================================================
+   10. PIE DE PÁGINA
+===================================================== */
+
+/* Anclado dentro de la tarjeta principal */
+
+.footer {
+  position: absolute;
+
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+
+  margin: 10;
+
+  font-size: 10px;
+  letter-spacing: .12em;
+
+  color: #b6a7ac;
+  text-transform: uppercase;
+
+  text-align: center;
+}
+
+
+/* =====================================================
+   11. CONFETI
+===================================================== */
+
+.confetti {
+  position: fixed;
+  top: -25px;
+
+  z-index: 5;
+  pointer-events: none;
+
+  font-size: 21px;
+
+  animation: fall 2.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110svh) rotate(500deg);
+    opacity: .15;
+  }
+}
+
+
+/* =====================================================
+   12. ANIMACIONES
+===================================================== */
+
+@keyframes pop {
+  from {
+    transform: scale(.92);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* =====================================================
+   13. ADAPTACIÓN A CELULARES
+===================================================== */
+
+@media (max-width: 370px) {
+  .card {
+    padding: 37px 18px 55px;
+  }
+
+  .palette {
+    gap: 8px;
+  }
+
+  .footer {
+    left: 18px;
+    right: 18px;
+  }
+}
+
+@media (max-height: 750px) {
+  body {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .card {
+    height: auto;
+    min-height: 650px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .swatch {
+    transition: none;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- ===================================================
+     14. CONTENIDO DE LA INVITACIÓN
+=================================================== -->
+
+<main class="card">
+
+  <div class="topline">
+    Tengo una pregunta que hacerte...
+  </div>
+
+  <div class="flower" aria-hidden="true">🌷</div>
+
+  <h1>¿Quieres ser mi dama?</h1>
+
+  <div class="subtitle">
+    I can't say “I do” without you.
+  </div>
+
+  <p class="copy">
+    Hay personas que hacen la vida más bonita con tan solo estar en ella, y tú eres una de esas personas para mi.</div>
+    No me imagino uno de los días más especiales de mi vida sin tenerte a mi lado. Me encantaría que formaras parte de este capítulo de nuestra historia.
+  </p>
+
+
+  <!-- Paleta -->
+
+  <div class="palette" aria-label="Paleta de colores de la boda">
+
+    <span class="swatch" data-color="rosa" aria-label="Rosa"></span>
+    <span class="swatch" data-color="durazno" aria-label="Durazno"></span>
+    <span class="swatch" data-color="amarillo" aria-label="Amarillo"></span>
+    <span class="swatch" data-color="salvia" aria-label="Verde salvia"></span>
+    <span class="swatch" data-color="azul" aria-label="Azul"></span>
+    <span class="swatch" data-color="lila" aria-label="Lila"></span>
+
+  </div>
+
+  <div class="palette-label" id="paletteLabel">
+    
+  </div>
+
+
+  <!-- Botones y tarjeta de aceptación -->
+
+  <div class="play-area" id="playArea">
+
+    <button id="yes" type="button">
+      ¡OBVIO!
+    </button>
+
+    <button id="no" type="button">
+      No
+    </button>
+
+    <!-- La tarjeta reemplaza los botones -->
+
+    <div class="answer" id="answer" role="status" aria-live="polite">
+      ¡Sabía que dirías que sí! No puedo esperar a compartir contigo cada detalle, cada emoción y crear muchos recuerdos juntas.
+</div>
+</div>
+
+
+  <div class="hint" id="hint">
+    Psst… espero que digas que sí ✨
+  </div>
+
+
+  <div class="footer">
+    Con mucho amor · La novia
+  </div>
+
+</main>
+
+
+<!-- ===================================================
+     15. JAVASCRIPT
+=================================================== -->
+
+<script>
+
+/* ELEMENTOS HTML */
+
+const area = document.getElementById('playArea');
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+
+const hint = document.getElementById('hint');
+const answer = document.getElementById('answer');
+
+const paletteLabel = document.getElementById('paletteLabel');
+const swatches = document.querySelectorAll('.swatch');
+
+
+/* COLORES PERSONALIZADOS */
+
+const colors = {
+
+  N: {
+    hex: '#f2cbd8',
+    name: 'Rosa'
+  },
+
+  K: {
+    hex: '#f6b477',
+    name: 'Durazno'
+  },
+
+  Y: {
+    hex: '#f4e7ad',
+    name: 'Amarillo'
+  },
+
+  R: {
+    hex: '#c8d9a9',
+    name: 'Verde salvia'
+  },
+
+  S: {
+    hex: '#aec9e3',
+    name: 'Azul'
+  },
+
+  M: {
+    hex: '#d2b7d5',
+    name: 'Lila'
+  }
+
+};
+
+
+/* IDENTIFICAR A LA DAMA POR SU ENLACE */
+
+const params = new URLSearchParams(window.location.search);
+
+const requestedColor = params.get('d') || 'salvia';
+
+const chosen = colors[requestedColor] ? requestedColor : 'salvia';
+
+const chosenColor = colors[chosen];
+
+
+/* ===================================================
+   16. FUNCIÓN DEL BOTÓN NO
+=================================================== */
+
+function runAway() {
+
+  if (area.classList.contains('accepted')) {
+    return;
+  }
+
+  const a = area.getBoundingClientRect();
+  const b = noBtn.getBoundingClientRect();
+
+  const maxX = Math.max(0, a.width - b.width);
+  const maxY = Math.max(0, a.height - b.height);
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  // Posición original del botón
+  const originalX = (a.width - b.width) / 2;
+  const originalY = 5;
+
+  // Distancia que debe recorrer
+  const moveX = x - originalX;
+  const moveY = y - originalY;
+
+  noBtn.style.setProperty('--move-x', moveX + 'px');
+  noBtn.style.setProperty('--move-y', moveY + 'px');
+
+  noBtn.style.zIndex = "100";
+
+  hint.textContent =
+    '¡Se escapó! Parece que quiere que digas que sí 😅';
+}
+
+
+/* Eventos del botón NO */
+
+noBtn.addEventListener('pointerenter', runAway);
+
+noBtn.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  runAway();
+});
+
+noBtn.addEventListener('click', e => {
+  e.preventDefault();
+  runAway();
+});
+
+
+/* ===================================================
+   17. FUNCIÓN DE ACEPTACIÓN
+=================================================== */
+
+yesBtn.addEventListener('click', () => {
+
+
+  /* CAMBIAR EL FONDO */
+
+  document.body.style.setProperty(
+    '--chosen-color',
+    chosenColor.hex
+  );
+
+  document.body.classList.add('color-revealed');
+
+
+  /* RESALTAR EL COLOR ASIGNADO */
+
+  swatches.forEach(swatch => {
+
+    swatch.classList.toggle(
+      'selected',
+      swatch.dataset.color === chosen
+    );
+
+  });
+
+
+  /* CAMBIAR EL TEXTO DE LA PALETA */
+
+  paletteLabel.textContent =
+    'Tu color es: ' + chosenColor.name;
+
+
+  /* ACTUALIZAR COLOR DEL NAVEGADOR */
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute('content', chosenColor.hex);
+
+
+  /* MOSTRAR TARJETA DE ACEPTACIÓN */
+
+  area.classList.add('accepted');
+
+  answer.classList.add('show');
+
+
+  /* CAMBIAR TEXTO INFERIOR */
+
+  hint.textContent =
+    '¡Gracias por ser parte de este día tan especial! 💞';
+
+
+  /* CONFETI */
+
+  for (let i = 0; i < 32; i++) {
+
+    const c = document.createElement('span');
+
+    c.className = 'confetti';
+
+    c.textContent = [
+      '🌸',
+      '💗',
+      '✨',
+      '💕',
+      '🌷'
+    ][Math.floor(Math.random() * 5)];
+
+    c.style.left = Math.random() * 100 + 'vw';
+
+    c.style.animationDelay =
+      Math.random() * .8 + 's';
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 3400);
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
